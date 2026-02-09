@@ -62,14 +62,59 @@ Produces two outputs:
 | WARNING | Partial match or minor discrepancies |
 | UNVERIFIABLE | No reliable source found after all strategies exhausted |
 
+## Installation in Claude Code
+
+### Option A — Personal skill (available in all your projects)
+
+```bash
+# Clone the repo into your Claude Code skills directory
+git clone https://github.com/lodetomasi/bibtex-verifier.git ~/.claude/skills/bibtex-verifier
+```
+
+### Option B — Project-level skill (available only in a specific project)
+
+```bash
+# From your project root
+git clone https://github.com/lodetomasi/bibtex-verifier.git .claude/skills/bibtex-verifier
+```
+
+### Option C — Manual copy
+
+1. Download or clone this repository
+2. Copy the entire folder into `~/.claude/skills/` (personal) or `<your-project>/.claude/skills/` (project-level)
+
+That's it. **No restart needed** — Claude Code automatically discovers new skills.
+
 ## Usage
 
 ### As a Claude Code Skill
 
-Install the `.skill` file in Claude Code. The skill triggers automatically when you:
-- Upload a `.bib` file and ask to verify, check, or validate it
+Once installed, the skill triggers **automatically** when you:
+- Upload or reference a `.bib` file and ask to verify, check, or validate it
 - Mention "citation check", "DOI verification", "reference validation"
 - Ask to find errors or "hallucinated references" in a bibliography
+
+You can also invoke it manually with:
+
+```
+/bibtex-verifier path/to/references.bib
+```
+
+#### Example prompts
+
+```
+Check my references.bib for errors
+```
+
+```
+Are these citations correct? (with a .bib file in the project)
+```
+
+```
+Verify the DOIs in bibliography.bib
+```
+
+Claude will run the full pipeline and produce a Markdown verification report plus a corrected `.bib` file.
 
 ### Standalone Scripts
 
